@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 6 Science — Body Systems Working Together</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #1C2D4A;
+  --teal: #1A6B6A;
+  --teal-mid: #2A9A98;
+  --teal-pale: #D4EDEC;
+  --rust: #C0562A;
+  --rust-mid: #E8744A;
+  --rust-pale: #F7E4DC;
+  --gold: #C88B1A;
+  --gold-pale: #FDF1D0;
+  --sand: #F5EFE0;
+  --warm: #E8D9B8;
+  --ink: #1a1a2e;
+  --muted: #6B6B7A;
+  --white: #FEFCF8;
+}
+
+body {
+  font-family: 'Nunito Sans', sans-serif;
+  background: var(--ink);
+  min-height: 100vh;
+  color: var(--ink);
+}
+
+/* ===================== SCREEN: COVER ===================== */
+#cover {
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 60%, rgba(26,107,106,0.35) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(192,86,42,0.2) 0%, transparent 50%);
+  pointer-events: none;
+}
+.cover-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal-mid);
+  margin-bottom: 20px;
+  position: relative;
+}
+.cover-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(30px, 5vw, 56px);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.1;
+  max-width: 720px;
+  margin-bottom: 8px;
+  position: relative;
+}
+.cover-title span { color: var(--rust-mid); }
+.cover-sub {
+  font-size: 17px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 40px;
+  position: relative;
+}
+.cover-pills {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+  position: relative;
+}
+.cover-pill {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.75);
+}
+.name-box {
+  background: rgba(255,255,255,0.06);
+  border: 2px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  padding: 24px 32px;
+  max-width: 420px;
+  width: 100%;
+  margin-bottom: 28px;
+  position: relative;
+}
+.name-box label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 10px;
+}
+.name-input {
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border: 2px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.name-input:focus { border-color: var(--teal-mid); }
+.name-input::placeholder { color: rgba(255,255,255,0.25); }
+.start-btn {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  padding: 14px 40px;
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+.start-btn:hover { background: var(--teal-mid); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,107,106,0.4); }
+.start-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* ===================== SCREEN: LESSON ===================== */
+#lesson { display: none; min-height: 100vh; background: var(--sand); }
+
+/* Top bar */
+.topbar {
+  background: var(--navy);
+  padding: 0 32px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+.tb-left { display: flex; align-items: center; gap: 12px; }
+.tb-name { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 14px; color: rgba(255,255,255,0.7); }
+.tb-right { display: flex; align-items: center; gap: 16px; }
+.tb-step { font-size: 12px; color: rgba(255,255,255,0.4); font-weight: 700; }
+
+/* Progress */
+.progress-track {
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  position: sticky;
+  top: 60px;
+  z-index: 199;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--teal-mid));
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+/* Step dots */
+.step-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.step-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.step-dot.done { background: var(--teal-mid); }
+.step-dot.active { background: #fff; transform: scale(1.4); }
+
+/* Page wrapper */
+.page { display: none; }
+.page.active { display: block; }
+
+/* Content area */
+.content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 36px 24px 100px;
+}
+
+/* Page header */
+.page-header {
+  margin-bottom: 28px;
+}
+.page-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 6px;
+}
+.page-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.page-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--gold-pale);
+  border: 1.5px solid #F0C96A;
+  border-radius: 50px;
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-top: 8px;
+}
+
+/* Info boxes */
+.info-box {
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  line-height: 1.6;
+  font-size: 16px;
+}
+.info-box.sand  { background: var(--white); border: 1.5px solid var(--warm); }
+.info-box.teal  { background: var(--teal-pale); border: 1.5px solid #9CCECD; }
+.info-box.rust  { background: var(--rust-pale); border: 1.5px solid #EDA98A; }
+.info-box.gold  { background: var(--gold-pale); border: 1.5px solid #F0C96A; }
+.info-box.navy  { background: var(--navy); border: 1.5px solid var(--navy); color: rgba(255,255,255,0.85); }
+.info-box .label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  opacity: 0.65;
+}
+.info-box.teal .label { color: var(--teal); opacity: 1; }
+.info-box.rust .label { color: var(--rust); opacity: 1; }
+.info-box.gold .label { color: var(--gold); opacity: 1; }
+.info-box.navy .label { color: rgba(255,255,255,0.5); }
+strong.teal { color: var(--teal); }
+strong.rust { color: var(--rust); }
+strong.gold { color: var(--gold); }
+
+/* System cards row */
+.sys-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sys-card {
+  background: var(--navy);
+  border-radius: 14px;
+  padding: 20px 16px;
+  text-align: center;
+  border-top: 4px solid transparent;
+}
+.sys-card.d { border-color: #E8C94A; }
+.sys-card.r { border-color: #4A90D9; }
+.sys-card.c { border-color: #E87D4A; }
+.sys-icon { font-size: 30px; margin-bottom: 10px; }
+.sys-name { font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 900; color: #fff; margin-bottom: 8px; }
+.sys-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+/* Flow steps */
+.flow-steps { display: flex; flex-direction: column; gap: 0; }
+.flow-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--warm);
+}
+.flow-step:last-child { border-bottom: none; }
+.flow-num {
+  min-width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  color: #fff;
+  flex-shrink: 0;
+}
+.flow-num.teal { background: var(--teal); }
+.flow-num.rust { background: var(--rust); }
+.flow-num.gold { background: var(--gold); }
+.flow-num.navy { background: var(--navy); }
+.flow-text { font-size: 16px; line-height: 1.55; padding-top: 6px; }
+
+/* Data table */
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; border-radius: 12px; overflow: hidden; }
+.data-table th { background: var(--navy); color: #fff; padding: 10px 14px; text-align: left; font-family: 'Nunito', sans-serif; font-weight: 700; }
+.data-table td { padding: 10px 14px; border-bottom: 1px solid var(--warm); }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:nth-child(even) td { background: var(--sand); }
+
+/* Multiple choice */
+.mc-q { margin-bottom: 24px; }
+.mc-q-text { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.4; }
+.mc-options { display: flex; flex-direction: column; gap: 8px; }
+.mc-opt {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 16px;
+  border: 2px solid var(--warm);
+  border-radius: 10px;
+  background: var(--white);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1.45;
+  transition: all 0.15s;
+  user-select: none;
+}
+.mc-opt:hover:not(.locked) { border-color: var(--teal); background: var(--teal-pale); }
+.mc-opt.correct { border-color: var(--teal); background: var(--teal-pale); color: var(--teal); pointer-events: none; }
+.mc-opt.wrong   { border-color: var(--rust); background: var(--rust-pale); color: var(--rust); pointer-events: none; }
+.mc-opt.show-correct { border-color: var(--teal); background: var(--teal-pale); pointer-events: none; }
+.mc-opt.locked  { pointer-events: none; opacity: 0.5; }
+.mc-letter {
+  min-width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--warm);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 12px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.mc-opt.correct .mc-letter { background: var(--teal); border-color: var(--teal); color: #fff; }
+.mc-opt.wrong   .mc-letter { background: var(--rust); border-color: var(--rust); color: #fff; }
+.mc-opt.show-correct .mc-letter { background: var(--teal); border-color: var(--teal); color: #fff; }
+.mc-feedback {
+  display: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.mc-feedback.show { display: block; }
+.mc-feedback.ok  { background: var(--teal-pale); color: var(--teal); }
+.mc-feedback.bad { background: var(--rust-pale); color: var(--rust); }
+
+/* Write areas */
+.write-wrap { margin-bottom: 18px; }
+.write-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.write-hint {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-style: italic;
+  line-height: 1.5;
+}
+textarea {
+  width: 100%;
+  border: 2px solid var(--warm);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--white);
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s;
+  line-height: 1.6;
+  min-height: 80px;
+}
+textarea:focus { border-color: var(--teal); }
+textarea.tall { min-height: 130px; }
+
+/* Sentence frame */
+.frame {
+  background: var(--navy);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.8;
+}
+.frame .fl { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+.frame span { color: var(--rust-mid); font-weight: 700; }
+
+/* Variable sort */
+.var-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px;
+  background: var(--white);
+  border: 2px solid var(--warm);
+  border-radius: 12px;
+  min-height: 52px;
+  margin-bottom: 14px;
+}
+.var-chip {
+  background: var(--navy);
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 2px solid transparent;
+}
+.var-chip:hover { background: var(--teal); }
+.var-chip.selected { background: var(--teal-mid); border-color: #fff; transform: scale(1.04); }
+.var-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.var-col { background: var(--white); border: 2px solid var(--warm); border-radius: 12px; overflow: hidden; }
+.var-col-head {
+  padding: 10px 14px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 13px;
+  color: #fff;
+  text-align: center;
+}
+.var-col-head.ind { background: var(--teal); }
+.var-col-head.dep { background: var(--rust); }
+.var-col-head.con { background: var(--navy); }
+.var-col-body {
+  padding: 10px;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+.var-col-body:hover { background: var(--sand); }
+.var-placed {
+  background: var(--sand);
+  border: 1.5px solid var(--warm);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.var-placed:hover { background: var(--rust-pale); border-color: var(--rust); }
+.var-placed.correct { background: var(--teal-pale); border-color: var(--teal); color: var(--teal); }
+.var-placed.wrong   { background: var(--rust-pale); border-color: var(--rust); color: var(--rust); }
+.var-col-empty { font-size: 12px; color: rgba(0,0,0,0.25); text-align: center; padding: 8px; }
+.var-result { display: none; border-radius: 10px; padding: 12px 16px; font-size: 15px; font-weight: 600; margin-top: 8px; }
+.var-result.show { display: block; }
+.var-result.ok  { background: var(--teal-pale); color: var(--teal); border: 1.5px solid #9CCECD; }
+.var-result.bad { background: var(--rust-pale); color: var(--rust); border: 1.5px solid #EDA98A; }
+
+/* Experiment description */
+.exp-steps { display: flex; flex-direction: column; gap: 10px; }
+.exp-step {
+  display: flex;
+  gap: 14px;
+  background: var(--white);
+  border: 1.5px solid var(--warm);
+  border-radius: 12px;
+  padding: 14px 16px;
+  align-items: flex-start;
+}
+.exp-step-num {
+  min-width: 30px; height: 30px;
+  background: var(--teal);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 13px;
+  color: #fff;
+  flex-shrink: 0;
+}
+.exp-step-text { font-size: 15px; line-height: 1.5; padding-top: 3px; }
+
+/* Bottom nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(28,45,74,0.97);
+  backdrop-filter: blur(8px);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 300;
+}
+.nav-btn {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 10px 28px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.nav-prev { background: rgba(255,255,255,0.1); color: #fff; }
+.nav-prev:hover { background: rgba(255,255,255,0.18); }
+.nav-next { background: var(--teal); color: #fff; }
+.nav-next:hover { background: var(--teal-mid); transform: scale(1.03); }
+.nav-center { font-size: 13px; color: rgba(255,255,255,0.4); font-weight: 700; }
+
+/* Complete screen */
+#complete {
+  display: none;
+  min-height: 100vh;
+  background: var(--navy);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 40px 24px;
+  text-align: center;
+}
+.complete-inner { max-width: 600px; }
+.complete-icon { font-size: 64px; margin-bottom: 24px; }
+.complete-title { font-family: 'Nunito', sans-serif; font-size: 36px; font-weight: 900; color: #fff; margin-bottom: 12px; }
+.complete-sub { font-size: 17px; color: rgba(255,255,255,0.55); margin-bottom: 32px; line-height: 1.7; }
+.complete-summary {
+  background: rgba(255,255,255,0.07);
+  border-radius: 16px;
+  padding: 24px 28px;
+  text-align: left;
+  font-size: 15px;
+  color: rgba(255,255,255,0.75);
+  line-height: 2;
+  margin-bottom: 28px;
+}
+.print-btn {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 15px;
+  padding: 14px 36px;
+  background: var(--rust);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.print-btn:hover { background: var(--rust-mid); transform: translateY(-2px); }
+
+/* ---- print styles ---- */
+@media print {
+  #cover, #complete, .topbar, .progress-track, .step-dots, .bottom-nav { display: none !important; }
+  #lesson { display: block !important; background: #fff; }
+  .page { display: block !important; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  body { background: #fff; color: #000; font-size: 13px; }
+  textarea { border: 1px solid #ccc; min-height: 60px; background: #fafafa; }
+  .sys-card { background: #f0f0f0 !important; color: #000 !important; }
+  .sys-desc, .sys-name { color: #000 !important; }
+  .frame { background: #eee !important; color: #000 !important; }
+  .info-box.navy { background: #eee !important; color: #000 !important; }
+  .content { padding: 20px 0 20px; }
+}
+
+@media (max-width: 600px) {
+  .sys-row { grid-template-columns: 1fr; }
+  .var-cols { grid-template-columns: 1fr; }
+  .topbar { padding: 0 16px; }
+  .content { padding: 24px 16px 100px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<div id="cover">
+  <div class="cover-eyebrow">Year 6 Science · Stage 3</div>
+  <h1 class="cover-title">How do our body systems<br><span>work together?</span></h1>
+  <p class="cover-sub">Digestive · Respiratory · Circulatory</p>
+  <div class="cover-pills">
+    <div class="cover-pill">⏱ ~45 minutes</div>
+    <div class="cover-pill">📖 7 sections</div>
+    <div class="cover-pill">✍️ Work independently</div>
+  </div>
+  <div class="name-box">
+    <label>Type your first and last name to begin</label>
+    <input class="name-input" id="nameInput" type="text" placeholder="e.g. Alex Smith" oninput="checkName()">
+  </div>
+  <button class="start-btn" id="startBtn" disabled onclick="startLesson()">Start lesson →</button>
+</div>
+
+<!-- ===================== LESSON ===================== -->
+<div id="lesson">
+
+  <div class="topbar">
+    <div class="tb-left">
+      <span style="font-size:20px;">🫀</span>
+      <span class="tb-name" id="displayName"></span>
+    </div>
+    <div class="tb-right">
+      <div class="step-dots" id="stepDots"></div>
+      <span class="tb-step" id="stepLabel">1 / 7</span>
+    </div>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- ========== PAGE 1: Learning goals ========== -->
+  <div class="page active" id="page-0">
+    <div class="content">
+      <div class="page-header">
+        <div class="page-eyebrow">Section 1 of 7</div>
+        <h2 class="page-title">Before you begin — today's goals</h2>
+        <div class="page-time">⏱ 2 min</div>
+      </div>
+
+      <div class="info-box teal">
+        <div class="label">Learning intention</div>
+        By the end of this lesson you will be able to:<br><br>
+        🔬 <strong class="teal">Explain</strong> how the digestive, respiratory and circulatory systems work together to give the body energy.<br><br>
+        🔍 <strong class="teal">Identify</strong> the independent, dependent and controlled variables in an investigation.<br><br>
+        ✍️ <strong class="teal">Write</strong> a scientific conclusion using evidence and words like <em>because, therefore, as a result.</em>
+      </div>
+
+      <div class="info-box sand">
+        <div class="label">How this works</div>
+        There are <strong>7 sections.</strong> Use the → button to move forward when you're ready.<br><br>
+        Read everything carefully before answering. Type your answers into the boxes — they stay on screen while the tab is open.<br><br>
+        🔕 <strong>Work quietly and on your own.</strong> This is your chance to think carefully.
+      </div>
+
+      <div class="info-box gold">
+        <div class="label">Success criteria — I can…</div>
+        ✅ Name what each of the three systems does.<br>
+        ✅ Explain how they depend on each other.<br>
+        ✅ Sort variables into the three types.<br>
+        ✅ Write a conclusion that uses data as evidence.
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PAGE 2: The three systems ========== -->
+  <div class="page" id="page-1">
+    <div class="content">
+      <div class="page-header">
+        <div class="page-eyebrow">Section 2 of 7</div>
+        <h2 class="page-title">The three body systems</h2>
+        <div class="page-time">⏱ 6 min</div>
+      </div>
+
+      <div class="sys-row">
+        <div class="sys-card d">
+          <div class="sys-icon">🍎</div>
+          <div class="sys-name">Digestive System</div>
+          <div class="sys-desc">Breaks food into tiny nutrients the body can absorb and use for energy and growth.</div>
+        </div>
+        <div class="sys-card r">
+          <div class="sys-icon">🫁</div>
+          <div class="sys-name">Respiratory System</div>
+          <div class="sys-desc">Brings oxygen from the air into the lungs. Removes carbon dioxide (waste gas) when you breathe out.</div>
+        </div>
+        <div class="sys-card c">
+          <div class="sys-icon">❤️</div>
+          <div class="sys-name">Circulatory System</div>
+          <div class="sys-desc">The heart pumps blood to deliver oxygen and nutrients to every organ and muscle in the body.</div>
+        </div>
+      </div>
+
+      <div class="info-box gold">
+        <div class="label">Key idea</div>
+        No system works alone. Just like animals in a habitat depend on each other, our body systems work together — each one provides something the others need.
+      </div>
+
+      <div class="info-box sand">
+        <div class="label">Check — match each system to its job</div>
+
+        <div class="mc-q">
+          <div class="mc-q-text">1. Which system breaks food into nutrients?</div>
+          <div class="mc-options" id="mc1">
+            <div class="mc-opt" onclick="checkMC(this,'mc1',true,'✅ Correct! The digestive system breaks food into nutrients.')">
+              <div class="mc-letter">A</div>Digestive System
+            </div>
+            <div class="mc-opt" onclick="checkMC(this,'mc1',false,'❌ The respiratory system deals with breathing, not food.')">
+              <div class="mc-letter">B</div>Respiratory System
+            </div>
+            <div class="mc-opt" onclick="checkMC(this,'mc1',false,'❌ The circulatory system pumps blood — it doesn\'t break down food.')">
+              <div class="mc-letter">C</div>Circulatory System
+            </div>
+          </div>
+          <div class="mc-feedback" id="mc1-fb"></div>
+        </div>
+
+        <div class="mc-q">
+          <div class="mc-q-text">2. Which system pumps blood around the body?</div>
+          <div class="mc-options" id="mc2">
+            <div class="mc-opt" onclick="checkMC(this,'mc2',false,'❌ The digestive system breaks down food, not blood.')">
+              <div class="mc-letter">A</div>Digestive System
+            </div>
+            <div class="mc-opt" onclick="checkMC(this,'mc2',false,'❌ The respiratory system moves air, not blood.')">
+              <div class="mc-letter">B</div>Respiratory System
+            </div>
+            <div class="mc-opt" onclick="checkMC(this,'mc2',true,'✅ Correct! The heart is part of the circulatory system.')">
+              <div class="mc-letter">C</div>Circulatory System
+            </div>
+          </div>
+          <div class="mc-feedback" id="mc2-fb"></div>
+        </div>
+
+        <div class="mc-q">
+          <div class="mc-q-text">3. Which system brings oxygen from the air into your body?</div>
+          <div class="mc-options" id="mc3">
+            <div class="mc-opt" onclick="checkMC(this,'mc3',false,'❌ The digestive system only handles food, not air.')">
+              <div class="mc-letter">A</div>Digestive System
+            </div>
+            <div class="mc-opt" onclick="checkMC(this,'mc3',true,'✅ Correct! Your lungs are part of the respiratory system.')">
+              <div class="mc-letter">B</div>Respiratory System
+            </div>
+            <div class="mc-opt" onclick="checkMC(this,'mc3',false,'❌ The circulatory system delivers oxygen via blood — but the respiratory system is what gets oxygen into the blood first.')">
+              <div class="mc-letter">C</div>Circulatory System
+            </div>
+          </div>
+          <div class="mc-feedback" id="mc3-fb"></div>
+        </div>
+      </div>
+
+      <div class="write-wrap">
+        <div class="write-label">4. In your own words — why do we need ALL THREE systems to work together?</div>
+        <div class="write-hint">Write 2–3 sentences. Use the word <em>because</em> at least once.</div>
+        <textarea placeholder="We need all three systems because…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PAGE 3: How they work together ========== -->
+  <div class="page" id="page-2">
+    <div class="content">
+      <div class="page-header">
+        <div class="page-eyebrow">Section 3 of 7</div>
+        <h2 class="page-title">How the three systems work together</h2>
+        <div class="page-time">⏱ 7 min</div>
+      </div>
+
+      <div class="info-box sand">
+        <div class="label">The flow — from food and air to energy</div>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="flow-num teal">①</div>
+            <div class="flow-text"><strong>Digestive system</strong> — You eat food. It gets broken down into nutrients (like glucose) small enough to pass into the blood.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num navy">②</div>
+            <div class="flow-text"><strong>Respiratory system</strong> — You breathe in. Oxygen from the air passes through your lungs into the blood. Carbon dioxide (waste) passes back out when you breathe out.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num rust">③</div>
+            <div class="flow-text"><strong>Circulatory system</strong> — The heart pumps blood carrying <em>both</em> the nutrients (from ①) and the oxygen (from ②) to your muscles and organs all over the body.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num gold">⚡</div>
+            <div class="flow-text"><strong>Result</strong> — Your body uses the nutrients + oxygen together to produce <strong>energy</strong>. This lets you move, grow, think, and stay healthy.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="write-wrap">
+        <div class="write-label">5. Complete the flow summary in your own words</div>
+        <div class="frame">
+          <div class="fl">Sentence starter — use this structure</div>
+          The <span>digestive</span> system breaks food into ___. At the same time, the <span>respiratory</span> system brings ___ into the lungs. The <span>circulatory</span> system then pumps blood carrying both ___ and ___ to all parts of the body. As a result, the body can ___.
+        </div>
+        <textarea class="tall" placeholder="The digestive system breaks food into… At the same time, the respiratory system…"></textarea>
+      </div>
+
+      <div class="write-wrap">
+        <div class="write-label">6. What if quiz — choose the correct answer for each</div>
+
+        <div class="mc-q">
+          <div class="mc-q-text">What would happen if the digestive system stopped working?</div>
+          <div class="mc-options" id="mc4">
+            <div class="mc-opt" onclick="checkMC(this,'mc4',false,'❌ The lungs run independently — they wouldn\'t stop just because digestion failed.')">
+              <div class="mc-letter">A</div>The lungs would stop breathing.
+            </div>
+            <div class="mc-opt" onclick="checkMC(this,'mc4',true,'✅ Correct! Without digestion, no nutrients enter the blood — so the body has no fuel.')">
+              <div class="mc-letter">B</div>The body would not get nutrients needed for energy.
+            </div>
+            <div class="mc-opt" onclick="checkMC(this,'mc4',false,'❌ The heart can\'t fix a digestion problem by beating faster.')">
+              <div class="mc-letter">C</div>The heart would pump faster to fix the problem.
+            </div>
+          </div>
+          <div class="mc-feedback" id="mc4-fb"></div>
+        </div>
+
+        <div class="mc-q">
+          <div class="mc-q-text">What would happen if the respiratory system stopped working?</div>
+          <div class="mc-options" id="mc5">
+            <div class="mc-opt" onclick="checkMC(this,'mc5',true,'✅ Correct! The respiratory system is what gets oxygen into the blood — without it, no oxygen reaches anywhere in the body.')">
+              <div class="mc-letter">A</div>Oxygen would not reach the blood.
+            </div>
+            <div class="mc-opt" onclick="checkMC(this,'mc5',false,'❌ Food moving through the intestines is controlled by the digestive system, not the respiratory system.')">
+              <div class="mc-letter">B</div>Food would stop moving through the intestines.
+            </div>
+            <div class="mc-opt" onclick="checkMC(this,'mc5',false,'❌ Muscles cannot make their own oxygen — they depend entirely on the respiratory system for it.')">
+              <div class="mc-letter">C</div>Muscles would make their own oxygen.
+            </div>
+          </div>
+          <div class="mc-feedback" id="mc5-fb"></div>
+        </div>
+
+        <div class="mc-q">
+          <div class="mc-q-text">What would happen if the circulatory system stopped working?</div>
+          <div class="mc-options" id="mc6">
+            <div class="mc-opt" onclick="checkMC(this,'mc6',false,'❌ The stomach can still digest food without blood — digestion and circulation are separate processes.')">
+              <div class="mc-letter">A</div>The stomach would stop digesting food.
+            </div>
+            <div class="mc-opt" onclick="checkMC(this,'mc6',false,'❌ The lungs only deal with air — they do not digest food.')">
+              <div class="mc-letter">B</div>The lungs would digest food instead.
+            </div>
+            <div class="mc-opt" onclick="checkMC(this,'mc6',true,'✅ Correct! The circulatory system is the delivery service — without it, nutrients and oxygen cannot reach any part of the body.')">
+              <div class="mc-letter">C</div>Nutrients and oxygen would not reach the rest of the body.
+            </div>
+          </div>
+          <div class="mc-feedback" id="mc6-fb"></div>
+        </div>
+      </div>
+
+      <div class="write-wrap">
+        <div class="write-label">7. True or false — explain your thinking</div>
+        <div class="write-hint">"A bite of food and a breath of air help your legs move." Is this statement true or false? Explain why, naming all three systems in your answer.</div>
+        <textarea class="tall" placeholder="This statement is (true / false) because…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PAGE 4: The experiment ========== -->
+  <div class="page" id="page-3">
+    <div class="content">
+      <div class="page-header">
+        <div class="page-eyebrow">Section 4 of 7</div>
+        <h2 class="page-title">The investigation — what happened?</h2>
+        <div class="page-time">⏱ 5 min</div>
+      </div>
+
+      <div class="info-box teal">
+        <div class="label">Investigation question</div>
+        <strong style="font-size:18px;">What happens to our breathing rate and heart rate when we exercise?</strong>
+      </div>
+
+      <div class="info-box sand">
+        <div class="label">What the class did — the procedure</div>
+        <div class="exp-steps">
+          <div class="exp-step">
+            <div class="exp-step-num">1</div>
+            <div class="exp-step-text"><strong>Resting data:</strong> Sit quietly for 2 minutes. Count your pulse for 30 seconds and double it → heart rate (beats per minute). At the same time, count chest rises for 30 seconds and double it → breathing rate (breaths per minute).</div>
+          </div>
+          <div class="exp-step">
+            <div class="exp-step-num">2</div>
+            <div class="exp-step-text"><strong>Exercise:</strong> Do jumping jacks for 1 minute.</div>
+          </div>
+          <div class="exp-step">
+            <div class="exp-step-num">3</div>
+            <div class="exp-step-text"><strong>Exercise data:</strong> Immediately measure pulse and breathing rate again using the same method.</div>
+          </div>
+          <div class="exp-step">
+            <div class="exp-step-num">4</div>
+            <div class="exp-step-text"><strong>Repeat:</strong> Do the whole thing 3 times (3 trials) to make results more reliable.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box sand">
+        <div class="label">Results — the class data</div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Trial</th>
+              <th>Resting breath rate</th>
+              <th>Breath rate after exercise</th>
+              <th>Resting heart rate (BPM)</th>
+              <th>Heart rate after exercise</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>16</td><td>32</td><td>72</td><td>118</td></tr>
+            <tr><td>2</td><td>15</td><td>30</td><td>74</td><td>122</td></tr>
+            <tr><td>3</td><td>16</td><td>31</td><td>73</td><td>120</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="write-wrap">
+        <div class="write-label">8. What pattern do you notice in the data?</div>
+        <div class="write-hint">Look at resting vs after exercise for both breathing rate and heart rate. What happened in every trial?</div>
+        <textarea placeholder="I notice that…"></textarea>
+      </div>
+
+      <div class="write-wrap">
+        <div class="write-label">9. Why do you think both rates went up during exercise?</div>
+        <div class="write-hint">Think about what muscles need to keep working. Which two systems are most involved here?</div>
+        <textarea placeholder="I think both rates went up because the muscles need… The respiratory system… and the circulatory system…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PAGE 5: Variables ========== -->
+  <div class="page" id="page-4">
+    <div class="content">
+      <div class="page-header">
+        <div class="page-eyebrow">Section 5 of 7</div>
+        <h2 class="page-title">Variables — making it a fair test</h2>
+        <div class="page-time">⏱ 7 min</div>
+      </div>
+
+      <div class="info-box sand">
+        <div class="label">Three types of variables — read this first</div>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="flow-num teal" style="font-size:12px;">IND</div>
+            <div class="flow-text"><strong>Independent variable</strong> — the ONE thing you deliberately change between the conditions. In this investigation: whether the person is resting or exercising.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num rust" style="font-size:12px;">DEP</div>
+            <div class="flow-text"><strong>Dependent variables</strong> — what you measure or observe. The results. In this investigation: breathing rate and heart rate.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num navy" style="font-size:12px;">CON</div>
+            <div class="flow-text"><strong>Controlled variables</strong> — everything you keep the same so the test is fair. If you change more than one thing, you can't know which thing caused the result.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box teal" style="margin-bottom:14px;">
+        <div class="label">Sort the variables</div>
+        Click a card from the bank below, then click the correct column to place it. Click a placed card to return it.
+      </div>
+
+      <div class="var-bank" id="varBank">
+        <div class="var-chip" onclick="selectVar(this)" data-col="ind">Whether resting or exercising</div>
+        <div class="var-chip" onclick="selectVar(this)" data-col="dep">Breathing rate</div>
+        <div class="var-chip" onclick="selectVar(this)" data-col="dep">Heart rate</div>
+        <div class="var-chip" onclick="selectVar(this)" data-col="con">Type of exercise</div>
+        <div class="var-chip" onclick="selectVar(this)" data-col="con">Length of time exercising</div>
+      </div>
+
+      <div class="var-cols">
+        <div class="var-col">
+          <div class="var-col-head ind">Independent</div>
+          <div class="var-col-body" id="col-ind" onclick="placeVar('ind')">
+            <div class="var-col-empty">Click to place here</div>
+          </div>
+        </div>
+        <div class="var-col">
+          <div class="var-col-head dep">Dependent</div>
+          <div class="var-col-body" id="col-dep" onclick="placeVar('dep')">
+            <div class="var-col-empty">Click to place here</div>
+          </div>
+        </div>
+        <div class="var-col">
+          <div class="var-col-head con">Controlled</div>
+          <div class="var-col-body" id="col-con" onclick="placeVar('con')">
+            <div class="var-col-empty">Click to place here</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-bottom:14px;">
+        <button class="nav-btn nav-next" style="font-size:13px; padding:9px 24px;" onclick="checkVars()">Check my sort ✓</button>
+      </div>
+      <div class="var-result" id="varResult"></div>
+
+      <div class="info-box rust" style="margin-top:16px;">
+        <div class="label">Spot the mistake</div>
+        A student said: <em>"My partner did a different exercise on the second trial — they switched from jumping jacks to running."</em>
+      </div>
+
+      <div class="write-wrap">
+        <div class="write-label">10. Which type of variable was not managed? Why does this make the test unfair?</div>
+        <textarea placeholder="The variable that wasn't managed is the _____ variable, because…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PAGE 6: Written investigation ========== -->
+  <div class="page" id="page-5">
+    <div class="content">
+      <div class="page-header">
+        <div class="page-eyebrow">Section 6 of 7</div>
+        <h2 class="page-title">Write your investigation report</h2>
+        <div class="page-time">⏱ 10 min</div>
+      </div>
+
+      <div class="info-box gold">
+        <div class="label">Data reminder — use these numbers in your answers</div>
+        Breathing rate: resting ~15–16 → after exercise ~30–32 breaths/min<br>
+        Heart rate: resting ~72–74 BPM → after exercise ~118–122 BPM
+      </div>
+
+      <div class="write-wrap">
+        <div class="write-label">Aim — what were you trying to find out?</div>
+        <div class="write-hint">Write it as a question. Start: "To find out…" or "What happens to…"</div>
+        <textarea placeholder="To find out what happens to…"></textarea>
+      </div>
+
+      <div class="write-wrap">
+        <div class="write-label">Hypothesis — what did you predict, and why?</div>
+        <div class="write-hint">A hypothesis is a prediction based on what you already know. Use "I think… because…"</div>
+        <div class="frame">
+          <div class="fl">Sentence frame</div>
+          I think that when we exercise, our breathing rate and heart rate will <span>___</span> because our muscles need more <span>___</span> and <span>___</span> to keep working.
+        </div>
+        <textarea placeholder="I think… because…"></textarea>
+      </div>
+
+      <div class="write-wrap">
+        <div class="write-label">Conclusion — what did the data show, and why does it happen?</div>
+        <div class="write-hint">3–5 sentences. Include actual numbers from the data. Use at least one of: <em>because / therefore / as a result.</em></div>
+        <div class="frame">
+          <div class="fl">Structure to follow</div>
+          When we exercised, our breathing rate <span>increased / decreased</span> from about ___ to ___ breaths/min. Our heart rate changed from about ___ to ___ BPM. <span>Therefore</span>, exercise causes both rates to ___. This happens <span>because</span> muscles need more ___ and ___, so the respiratory system works harder to ___, and the circulatory system pumps faster to ___.
+        </div>
+        <textarea class="tall" placeholder="When we exercised, our breathing rate increased from about… Our heart rate changed from… Therefore… This happens because…"></textarea>
+      </div>
+
+      <div class="write-wrap">
+        <div class="write-label">Evaluation — was it a fair test? Why did you measure three times?</div>
+        <textarea class="tall" placeholder="The test was (fair / not fair) because… We measured three times because this makes the results more reliable. Reliability means…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PAGE 7: Extension ========== -->
+  <div class="page" id="page-6">
+    <div class="content">
+      <div class="page-header">
+        <div class="page-eyebrow">Section 7 of 7</div>
+        <h2 class="page-title">Extension — thinking deeper 🌟</h2>
+        <div class="page-time">⏱ Use any remaining time</div>
+      </div>
+
+      <div class="info-box teal">
+        <div class="label">Well done — you've finished the main lesson!</div>
+        Use the rest of your time to try the extension questions below. They're harder — that's the point.
+      </div>
+
+      <div class="write-wrap">
+        <div class="write-label">Extension A — Systems within systems</div>
+        <div class="write-hint">The human body is a larger system made up of smaller systems. An ocean reef ecosystem is also a larger system made up of smaller systems (seagrass, fish, sharks, nutrients, sunlight). List at least <strong>3 ways</strong> the human body system and an ocean reef are similar.</div>
+        <textarea class="tall" placeholder="1. Both have smaller parts that depend on each other…
+2. …
+3. …"></textarea>
+      </div>
+
+      <div class="write-wrap">
+        <div class="write-label">Extension B — Smart watches</div>
+        <div class="write-hint">Smart watches can measure heart rate and oxygen levels in the blood. The statement: <em>"Everyone should wear a smart watch to keep them healthy."</em><br><br>Do you agree or disagree? Write 3–4 sentences. Give at least one reason FOR and one reason AGAINST before reaching your conclusion.</div>
+        <textarea class="tall" placeholder="I (agree / disagree) because… On one hand… However… Therefore I think…"></textarea>
+      </div>
+
+      <div style="text-align:center; margin-top:24px;">
+        <button class="nav-btn nav-next" style="font-size:15px; padding:14px 36px;" onclick="finish()">I'm finished — submit ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom nav -->
+  <div class="bottom-nav">
+    <button class="nav-btn nav-prev" id="prevBtn" onclick="changePage(-1)" style="display:none">← Previous</button>
+    <div class="nav-center" id="navCenter">Section 1 of 7</div>
+    <button class="nav-btn nav-next" id="nextBtn" onclick="changePage(1)">Next →</button>
+  </div>
+
+</div><!-- end #lesson -->
+
+<!-- ===================== COMPLETE ===================== -->
+<div id="complete">
+  <div class="complete-inner">
+    <div class="complete-icon">🎉</div>
+    <div class="complete-title">Great work!</div>
+    <div class="complete-sub">You've completed the Body Systems lesson.<br>Your teacher will check your written responses.</div>
+    <div class="complete-summary">
+      📍 <strong style="color:#fff;">Three systems:</strong> Digestive · Respiratory · Circulatory<br>
+      🔬 <strong style="color:#fff;">Variables:</strong> Independent · Dependent · Controlled<br>
+      ✍️ <strong style="color:#fff;">Writing:</strong> Aim · Hypothesis · Conclusion · Evaluation<br>
+      💬 <strong style="color:#fff;">Language:</strong> because · therefore · as a result
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print my answers</button>
+  </div>
+</div>
+
+<script>
+// ---- NAME / START ----
+function checkName() {
+  const v = document.getElementById('nameInput').value.trim();
+  document.getElementById('startBtn').disabled = v.length < 2;
+}
+
+function startLesson() {
+  const name = document.getElementById('nameInput').value.trim();
+  document.getElementById('displayName').textContent = name;
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('lesson').style.display = 'block';
+  buildDots();
+  updateNav();
+}
+
+// ---- PAGES ----
+const TOTAL = 7;
+let current = 0;
+
+function buildDots() {
+  const c = document.getElementById('stepDots');
+  c.innerHTML = '';
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'step-dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goToPage(i);
+    c.appendChild(d);
+  }
+}
+
+function updateNav() {
+  const dots = document.querySelectorAll('.step-dot');
+  dots.forEach((d, i) => {
+    d.className = 'step-dot' + (i < current ? ' done' : i === current ? ' active' : '');
+  });
+  document.getElementById('stepLabel').textContent = (current + 1) + ' / ' + TOTAL;
+  document.getElementById('navCenter').textContent = 'Section ' + (current + 1) + ' of ' + TOTAL;
+  document.getElementById('prevBtn').style.display = current === 0 ? 'none' : 'block';
+  document.getElementById('nextBtn').style.display = current === TOTAL - 1 ? 'none' : 'block';
+  document.getElementById('progressFill').style.width = (current / (TOTAL - 1) * 100) + '%';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goToPage(n) {
+  document.getElementById('page-' + current).classList.remove('active');
+  current = Math.max(0, Math.min(TOTAL - 1, n));
+  document.getElementById('page-' + current).classList.add('active');
+  updateNav();
+}
+
+function changePage(dir) { goToPage(current + dir); }
+
+function finish() {
+  document.getElementById('lesson').style.display = 'none';
+  const c = document.getElementById('complete');
+  c.style.display = 'flex';
+}
+
+// keyboard nav
+document.addEventListener('keydown', e => {
+  if (document.getElementById('lesson').style.display !== 'block') return;
+  if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') changePage(1);
+  if (e.key === 'ArrowLeft') changePage(-1);
+});
+
+// ---- MULTIPLE CHOICE ----
+function checkMC(el, id, correct, msg) {
+  const container = document.getElementById(id);
+  if (container.dataset.done === '1') return;
+  container.dataset.done = '1';
+
+  const opts = container.querySelectorAll('.mc-opt');
+  opts.forEach(o => o.classList.add('locked'));
+
+  const fb = document.getElementById(id + '-fb');
+  if (correct) {
+    el.classList.add('correct');
+    fb.className = 'mc-feedback show ok';
+  } else {
+    el.classList.add('wrong');
+    fb.className = 'mc-feedback show bad';
+    // reveal correct
+    opts.forEach(o => {
+      if (!o.classList.contains('wrong')) o.classList.add('show-correct');
+    });
+  }
+  fb.textContent = msg;
+}
+
+// ---- VARIABLE SORT ----
+let selectedVar = null;
+const varData = {
+  'Whether resting or exercising': 'ind',
+  'Breathing rate': 'dep',
+  'Heart rate': 'dep',
+  'Type of exercise': 'con',
+  'Length of time exercising': 'con'
+};
+
+function selectVar(el) {
+  document.querySelectorAll('.var-chip').forEach(c => c.classList.remove('selected'));
+  selectedVar = el;
+  el.classList.add('selected');
+}
+
+function placeVar(col) {
+  if (!selectedVar) return;
+  const text = selectedVar.textContent.trim();
+  selectedVar.remove();
+  selectedVar = null;
+
+  const colBody = document.getElementById('col-' + col);
+  const empty = colBody.querySelector('.var-col-empty');
+  if (empty) empty.remove();
+
+  const chip = document.createElement('div');
+  chip.className = 'var-placed';
+  chip.textContent = text;
+  chip.dataset.col = col;
+  chip.onclick = function() { returnVar(this); };
+  colBody.appendChild(chip);
+}
+
+function returnVar(el) {
+  const bank = document.getElementById('varBank');
+  const chip = document.createElement('div');
+  chip.className = 'var-chip';
+  chip.textContent = el.textContent.trim();
+  chip.dataset.col = varData[el.textContent.trim()] || '';
+  chip.onclick = function() { selectVar(this); };
+  bank.appendChild(chip);
+
+  const col = el.closest('.var-col-body');
+  el.remove();
+  if (col.children.length === 0) {
+    const ph = document.createElement('div');
+    ph.className = 'var-col-empty';
+    ph.textContent = 'Click to place here';
+    col.appendChild(ph);
+  }
+}
+
+function checkVars() {
+  const placed = document.querySelectorAll('.var-placed');
+  if (placed.length === 0) {
+    alert('Place some cards first!');
+    return;
+  }
+  let correct = 0;
+  placed.forEach(p => {
+    const text = p.textContent.trim();
+    const placedCol = p.dataset.col;
+    const rightCol = varData[text];
+    if (placedCol === rightCol) {
+      p.classList.add('correct');
+      correct++;
+    } else {
+      p.classList.add('wrong');
+    }
+  });
+
+  const total = Object.keys(varData).length;
+  const placed_count = placed.length;
+  const result = document.getElementById('varResult');
+  result.className = 'var-result show ' + (correct === placed_count && placed_count === total ? 'ok' : 'bad');
+
+  if (correct === total && placed_count === total) {
+    result.textContent = '✅ Perfect! All 5 variables sorted correctly.';
+  } else {
+    result.textContent = '❌ ' + correct + ' of ' + placed_count + ' placed cards are correct (green = right, red = wrong). Move the red ones and try again.';
+  }
+}
+</script>
+</body>
+</html>
